@@ -124,6 +124,84 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
   header.page-head h1{font-size:20px;}
   .mode-btn{font-size:13px;padding:9px 10px;}
 }
+/* ── 精緻化（2026-12）：搜尋、本週、手機單日檢視 ── */
+.search-input{
+  width:100%;font-size:16px;font-family:var(--font-body);color:var(--text);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:10px;padding:11px 14px;outline:none;
+}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+.filter-row{margin:2px 0 0;}
+.pick-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.pick-head .field-label{margin:0;}
+.text-btn{background:none;border:none;color:var(--accent-strong);font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font-body);padding:2px 4px;}
+.pick-list{display:flex;flex-wrap:wrap;gap:6px;max-height:212px;overflow-y:auto;padding:2px;}
+.pick-list.is-collapsed{display:none;}
+.pick-btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;
+  padding:7px 11px;cursor:pointer;font-weight:700;font-size:13.5px;font-family:var(--font-body);
+  display:inline-flex;align-items:baseline;gap:5px;
+}
+.pick-btn:hover{border-color:var(--accent);}
+.pick-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);}
+.pick-sub{font-weight:500;font-size:11.5px;color:var(--text-2);}
+.pick-btn[aria-pressed="true"] .pick-sub{color:var(--accent-contrast);opacity:.85;}
+.pick-empty{color:var(--text-2);font-size:13px;padding:8px 2px;}
+.today-line{margin-top:8px;font-size:13px;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
+.today-note{background:var(--warn-bg);color:var(--warn);border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;}
+.now-pill{background:var(--good-bg);color:var(--good);border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;}
+.sched-card{margin-top:18px;scroll-margin-top:10px;}
+.sched-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.sched-title{font-size:19px;color:var(--accent-strong);}
+.sched-sub{margin-top:6px;font-size:13px;color:var(--text-2);}
+.sched-sub .stat-row{margin-top:8px;}
+.share-btn{
+  flex:none;border:1px solid var(--border);background:var(--surface-2);color:var(--accent-strong);border-radius:999px;
+  padding:6px 13px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:var(--font-body);white-space:nowrap;
+}
+.share-btn:hover{background:var(--accent-bg);}
+.sched-card .week-section{margin-top:16px;}
+.tab-row{display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.tab-btn{
+  flex:1;border:none;background:var(--surface-2);color:var(--text-2);padding:9px 10px;font-weight:700;font-size:14px;
+  cursor:pointer;font-family:var(--font-body);display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.tab-btn + .tab-btn{border-left:1px solid var(--border);}
+.tab-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-contrast);}
+.tab-tag{font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--warn-bg);color:var(--warn);}
+.tab-btn[aria-pressed="true"] .tab-tag{background:var(--accent-contrast);color:var(--accent-strong);}
+.week-badge{margin:-2px 0 10px;}
+table.sched th.col-today{background:var(--accent-bg);color:var(--accent-strong);}
+table.sched td.col-today{background:color-mix(in srgb, var(--accent-bg) 45%, var(--surface));}
+table.sched td.cell-now{box-shadow:inset 0 0 0 2px var(--good);}
+.th-today{display:block;font-size:10.5px;font-weight:700;color:var(--accent-strong);}
+.day-chip-row{display:flex;gap:5px;margin-bottom:10px;}
+.day-btn{
+  flex:1;min-width:0;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;
+  padding:8px 0;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font-body);position:relative;
+}
+.day-btn-all{flex:1.6;font-size:13px;}
+.day-btn.is-today::after{content:'';position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--warn);}
+.day-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);}
+.day-list{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);}
+.day-row{display:flex;align-items:stretch;border-bottom:1px solid var(--border);}
+.day-row:last-child{border-bottom:none;}
+.day-row.is-now{box-shadow:inset 3px 0 0 var(--good);background:var(--good-bg);}
+.day-period{flex:none;width:76px;padding:9px 8px;background:var(--surface-2);display:flex;flex-direction:column;justify-content:center;}
+.day-period b{font-size:13px;color:var(--text-2);}
+.day-period span{font-size:10.5px;color:var(--text-2);opacity:.85;}
+.day-period em{font-style:normal;font-size:11px;font-weight:700;color:var(--good);}
+.day-cell{flex:1;padding:7px 9px;font-size:13px;display:flex;flex-direction:column;justify-content:center;min-height:52px;}
+.day-cell.cell-blocked{color:var(--warn);background:var(--warn-bg);font-weight:600;}
+.day-cell.cell-meta{color:var(--text-2);}
+.day-free{color:var(--text-2);opacity:.45;}
+@media (max-width:640px){
+  #app{padding:16px 12px 60px;}
+  .card{padding:14px;}
+  .sched-title{font-size:17px;}
+}
+@media print{
+  .picker-card,.nav-link-row,.share-btn,.tab-row,.day-chip-row,.hint-swipe,.footnote{display:none !important;}
+}
 </style>
 </head>
 <body>
@@ -137,7 +215,8 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
 <script>
 (function(){
   'use strict';
-  var TEACHERS = JSON.parse(document.getElementById('teachers-data').textContent);
+  // 師表裡「新聘」是還沒聘到人的職缺佔位（沒有排課），查詢頁不列出；之後換版資料再帶進來也一樣濾掉。
+  var TEACHERS = JSON.parse(document.getElementById('teachers-data').textContent).filter(function(t){ return !/^新聘/.test(t.name); });
   var CLASSES = JSON.parse(document.getElementById('classes-data').textContent);
   var META = JSON.parse(document.getElementById('meta-data').textContent);
   var CLASS_GRIDS = JSON.parse(document.getElementById('class-grids-data').textContent);
@@ -220,7 +299,88 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
     return out;
   }
 
-  var uiState = {mode:'class', className:null, teacherName:null, classGroupFilter:'', teacherCategoryFilter:''};
+  // ── 學期週曆 ──────────────────────────────────────────────
+  // 來源：vault 知識庫/行政校務/校務基本事實對照表.md「二、週次與淨空週」（巡堂系統 WEEK_CALENDAR，主任逐項確認）。
+  // 一週從週日起算。kind＝行事曆上的週別；schedule＝這週實際照哪一套課表上課
+  // （第 16 週行事曆是淨空週，但主任 115/11/25 決定課程照非淨空週排）。
+  var WEEK_CALENDAR = [
+    {no:1,  start:'2026-08-30', kind:'非淨空週'},
+    {no:2,  start:'2026-09-06', kind:'淨空週'},
+    {no:3,  start:'2026-09-13', kind:'非淨空週'},
+    {no:4,  start:'2026-09-20', kind:'淨空週'},
+    {no:5,  start:'2026-09-27', kind:'非淨空週'},
+    {no:6,  start:'2026-10-04', kind:'淨空週'},
+    {no:7,  start:'2026-10-11', kind:'非淨空週'},
+    {no:8,  start:'2026-10-18', kind:'淨空週'},
+    {no:9,  start:'2026-10-25', kind:'非淨空週'},
+    {no:10, start:'2026-11-01', kind:'淨空週'},
+    {no:11, start:'2026-11-08', kind:'非淨空週'},
+    {no:12, start:'2026-11-15', kind:'淨空週'},
+    {no:13, start:'2026-11-22', kind:'淨空週'},
+    {no:14, start:'2026-11-29', kind:'非淨空週'},
+    {no:15, start:'2026-12-06', kind:'淨空週'},
+    {no:16, start:'2026-12-13', kind:'淨空週', schedule:'非淨空週', note:'本週為淨空週，但課程照非淨空週課表上課'},
+    {no:17, start:'2026-12-20', kind:'非淨空週'},
+    {no:18, start:'2026-12-27', kind:'淨空週'},
+    {no:19, start:'2027-01-03', kind:'非淨空週'},
+    {no:20, start:'2027-01-10', kind:'淨空週'},
+    {no:21, start:'2027-01-17', kind:'非淨空週'}
+  ];
+  // 學生不在校、不排課的日子
+  var NO_SCHOOL_DAYS = {'2026-09-25':1,'2026-09-28':1,'2026-10-09':1,'2026-10-10':1,'2026-10-25':1,'2026-10-26':1,'2027-01-01':1};
+  var WEEKDAY_ZH = ['日','一','二','三','四','五','六'];
+
+  function ymd(d){
+    function p(n){ return (n<10?'0':'')+n; }
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  }
+  function parseYmd(s){ var a = s.split('-'); return new Date(+a[0], +a[1]-1, +a[2]); }
+  function mmdd(d){ return (d.getMonth()+1)+'/'+d.getDate(); }
+
+  // 今天的狀態：第幾週、照哪套課表、星期幾、現在第幾節
+  function computeToday(){
+    var now = new Date();
+    var todayStr = ymd(now);
+    var info = {date:now, dayZh:WEEKDAY_ZH[now.getDay()], week:null, scheduleType:null, noSchool:!!NO_SCHOOL_DAYS[todayStr], periodKey:null};
+    var today0 = parseYmd(todayStr).getTime();
+    for(var i=0;i<WEEK_CALENDAR.length;i++){
+      var w = WEEK_CALENDAR[i];
+      var s = parseYmd(w.start).getTime();
+      if(today0>=s && today0<s+7*86400000){ info.week = w; info.scheduleType = w.schedule || w.kind; break; }
+    }
+    var mins = now.getHours()*60 + now.getMinutes();
+    PERIODS.forEach(function(p){
+      var m = p.time.match(/(\d+):(\d+)~(\d+):(\d+)/);
+      if(!m) return;
+      var a = +m[1]*60 + +m[2], b = +m[3]*60 + +m[4];
+      if(mins>=a && mins<b) info.periodKey = p.key;
+    });
+    return info;
+  }
+  var TODAY = computeToday();
+
+  function weekDaysFor(weekType){ return weekType==='淨空週' ? JK_DAYS : NONJK_DAYS; }
+  // 今天是否要在目前顯示的那套課表上標「今天」
+  function isTodayCol(weekType, day){
+    return !!TODAY.week && !TODAY.noSchool && TODAY.scheduleType===weekType && TODAY.dayZh===day && weekDaysFor(weekType).indexOf(day)!==-1;
+  }
+  function isNowCell(weekType, day, period){
+    return isTodayCol(weekType, day) && TODAY.periodKey===period;
+  }
+
+  var MOBILE_MQ = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+  function isMobile(){ return !!(MOBILE_MQ && MOBILE_MQ.matches); }
+
+  var uiState = {
+    mode:'class', className:null, teacherName:null, classGroupFilter:'', teacherCategoryFilter:'', query:'',
+    weekType: TODAY.scheduleType || '非淨空週',
+    day: null  // 手機版看哪一天；'ALL' = 整週表格
+  };
+  function defaultDay(weekType){
+    if(isTodayCol(weekType, TODAY.dayZh)) return TODAY.dayZh;
+    return '一';
+  }
+  uiState.day = defaultDay(uiState.weekType);
 
   function esc(s){
     return String(s==null?'':s).replace(/[&<>"']/g, function(c){
@@ -244,6 +404,45 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
     return all+rest;
   }
 
+  // ── 網址（#class=高一甲 / #teacher=李文玲），可直接分享 ──────────
+  function readHash(){
+    var h = decodeURIComponent((location.hash||'').replace(/^#/,''));
+    var m = h.match(/^(class|teacher)=(.+)$/);
+    if(!m) return false;
+    if(m[1]==='class' && CLASSES.some(function(c){ return c.name===m[2]; })){
+      uiState.mode='class'; uiState.className=m[2]; return true;
+    }
+    if(m[1]==='teacher' && findTeacher(m[2])){
+      uiState.mode='teacher'; uiState.teacherName=m[2]; return true;
+    }
+    return false;
+  }
+  function currentHash(){
+    if(uiState.mode==='class' && uiState.className) return '#class='+encodeURIComponent(uiState.className);
+    if(uiState.mode==='teacher' && uiState.teacherName) return '#teacher='+encodeURIComponent(uiState.teacherName);
+    return '';
+  }
+  function syncHash(){
+    var h = currentHash();
+    if(h===(location.hash||'')) return;
+    if(history.replaceState) history.replaceState(null, '', h ? h : location.pathname+location.search);
+  }
+  function shareLink(btn){
+    var url = location.href;
+    var title = uiState.mode==='class' ? uiState.className+' 課表' : uiState.teacherName+' 老師課表';
+    if(navigator.share && isMobile()){
+      navigator.share({title:title, url:url}).catch(function(){});
+      return;
+    }
+    function done(){ btn.textContent = '已複製連結 ✓'; setTimeout(function(){ btn.textContent = '複製連結'; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.prompt('複製這個連結：', url); });
+    } else {
+      window.prompt('複製這個連結：', url);
+    }
+  }
+
+  // ── 上方：模式切換＋搜尋 ──────────────────────────────────
   function renderModeSwitch(){
     return '<div class="mode-row">'+
       '<button type="button" class="mode-btn" data-action="set-mode" data-mode="class" aria-pressed="'+(uiState.mode==='class'?'true':'false')+'">依班級查詢</button>'+
@@ -251,45 +450,71 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
     '</div>';
   }
 
-  function renderClassPicker(){
-    var filter = uiState.classGroupFilter;
-    var groupOpts = CLASS_GROUP_ORDER.map(function(g){ return {val:g, label:g}; });
-    var pool = filter ? CLASSES.filter(function(c){ return c.group===filter; }) : CLASSES;
-    var opts = pool.map(function(c){
-      var sel = c.name===uiState.className ? ' selected' : '';
-      return '<option value="'+esc(c.name)+'"'+sel+'>'+esc(c.name)+'</option>';
-    }).join('');
-    return '<div class="field-label">先選類別（可跳過）</div>'+
-      '<div class="daychip-row">'+chipsRow(groupOpts, filter, 'class-group-filter')+'</div>'+
-      '<div class="field-label" for="class-select">選擇班級／分組代碼（共 '+pool.length+' 個）</div>'+
-      '<select id="class-select" data-action="select-class">'+
-        '<option value="">— 請選擇 —</option>'+opts+
-      '</select>';
-  }
+  function norm(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
 
-  function renderTeacherPicker(){
-    var cat = uiState.teacherCategoryFilter;
-    var catOpts = TEACHER_CATEGORY_ORDER.map(function(c){ return {val:c, label:c}; });
-    var pool = cat ? TEACHERS.filter(function(t){ return teacherCategory(t)===cat; }) : TEACHERS;
-    var sorted = pool.slice().sort(function(a,b){
+  function classPool(){
+    var filter = uiState.classGroupFilter, q = norm(uiState.query);
+    return CLASSES.filter(function(c){
+      if(filter && c.group!==filter) return false;
+      if(q && norm(c.name).indexOf(q)===-1) return false;
+      return true;
+    });
+  }
+  function teacherPool(){
+    var cat = uiState.teacherCategoryFilter, q = norm(uiState.query);
+    var pool = TEACHERS.filter(function(t){
+      if(cat && teacherCategory(t)!==cat) return false;
+      if(q){
+        var hay = norm(t.name)+'|'+norm(t.subject)+'|'+norm(teacherCategory(t))+'|'+norm(t.role);
+        if(hay.indexOf(q)===-1) return false;
+      }
+      return true;
+    });
+    return pool.sort(function(a,b){
       if(a.group!==b.group) return a.group.localeCompare(b.group,'zh-Hant');
       if(a.subject!==b.subject) return a.subject.localeCompare(b.subject,'zh-Hant');
       return a.name.localeCompare(b.name,'zh-Hant');
     });
-    var opts = sorted.map(function(t){
-      var sel = t.name===uiState.teacherName ? ' selected' : '';
-      return '<option value="'+esc(t.name)+'"'+sel+'>'+esc(t.name)+'（'+esc(t.subject)+'）</option>';
-    }).join('');
-    return '<div class="field-label">先選科目分類（可跳過）</div>'+
-      '<div class="daychip-row">'+chipsRow(catOpts, cat, 'teacher-category-filter')+'</div>'+
-      '<div class="field-label" for="teacher-select">選擇老師（共 '+sorted.length+' 位）</div>'+
-      '<select id="teacher-select" data-action="select-teacher">'+
-        '<option value="">— 請選擇 —</option>'+opts+
-      '</select>';
   }
 
-  function cellHtmlForClassView(entries){
-    if(!entries || entries.length===0) return '<td class="cell-slot cell-empty"></td>';
+  function renderResults(){
+    var html;
+    if(uiState.mode==='class'){
+      var cp = classPool();
+      html = cp.map(function(c){
+        var on = c.name===uiState.className;
+        return '<button type="button" class="pick-btn" data-action="pick-class" data-name="'+esc(c.name)+'" aria-pressed="'+(on?'true':'false')+'">'+esc(c.name)+'</button>';
+      }).join('');
+      return {count:cp.length, html: html || '<div class="pick-empty">找不到符合的班級</div>'};
+    }
+    var tp = teacherPool();
+    html = tp.map(function(t){
+      var on = t.name===uiState.teacherName;
+      return '<button type="button" class="pick-btn" data-action="pick-teacher" data-name="'+esc(t.name)+'" aria-pressed="'+(on?'true':'false')+'">'+esc(t.name)+'<span class="pick-sub">'+esc(t.subject)+'</span></button>';
+    }).join('');
+    return {count:tp.length, html: html || '<div class="pick-empty">找不到符合的老師</div>'};
+  }
+
+  function renderPicker(){
+    var isClass = uiState.mode==='class';
+    var chips = isClass
+      ? chipsRow(CLASS_GROUP_ORDER.map(function(g){ return {val:g, label:g}; }), uiState.classGroupFilter, 'class-group-filter')
+      : chipsRow(TEACHER_CATEGORY_ORDER.map(function(c){ return {val:c, label:c}; }), uiState.teacherCategoryFilter, 'teacher-category-filter');
+    var r = renderResults();
+    var collapsed = (isClass ? uiState.className : uiState.teacherName) && !uiState.query && !uiState.pickerOpen;
+    return '<div class="search-wrap">'+
+        '<input id="q" class="search-input" type="search" autocomplete="off" enterkeyhint="search" value="'+esc(uiState.query)+'" placeholder="'+(isClass?'輸入班級，例如：高一甲、國二':'輸入姓名或科目，例如：李、英文、體育')+'">'+
+      '</div>'+
+      '<div class="daychip-row filter-row">'+chips+'</div>'+
+      '<div class="pick-head"><span class="field-label" id="pick-count">'+(isClass?'班級／分組代碼':'老師')+'（共 '+r.count+' '+(isClass?'個':'位')+'）</span>'+
+        (collapsed ? '<button type="button" class="text-btn" data-action="open-picker">展開清單</button>' : '')+
+      '</div>'+
+      '<div id="pick-list" class="pick-list'+(collapsed?' is-collapsed':'')+'">'+r.html+'</div>';
+  }
+
+  // ── 格子內容（班級／老師兩種視角共用：回傳 {cls, html}） ──────────
+  function classCell(entries){
+    if(!entries || entries.length===0) return {cls:'cell-empty', html:''};
     var parts = entries.map(function(e, idx){
       var cls = 'cell-card' + (idx>0 ? ' multi-entry' : '');
       if(e.teacher){
@@ -301,14 +526,13 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
         return '<div class="'+cls+'"><div class="cell-main">'+nameHtml+'</div><div class="cell-sub">'+subText+'</div></div>';
       }
       // 查無法安全對應到單一老師（例如真正跨班分組、或名單上是法師／兼職老師等非資料庫內的人）：
-      // 只誠實顯示科目文字，不要硬配一個老師名字。有 note（例如「分組上課」）時維持跟一般節次
-      // 同樣的「上面是授課老師（這裡用 note 代替）、下面是課程名稱」排列順序，排版才會一致。
+      // 只誠實顯示科目文字，不要硬配一個老師名字。
       if(e.note){
         return '<div class="'+cls+'"><div class="cell-main">'+esc(e.note)+'</div><div class="cell-sub">'+esc(e.subject||'')+'</div></div>';
       }
       return '<div class="'+cls+'"><div class="cell-main">'+esc(e.subject||'')+'</div></div>';
     }).join('');
-    return '<td class="cell-slot">'+parts+'</td>';
+    return {cls:'', html:parts};
   }
 
   // 老師排休／固定不到校時段：取自「調代課配對小工具」的「全校老師不可調代時段總覽」（自動判斷為主，
@@ -326,44 +550,111 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
   }
 
   // 課表原始 Excel 週六第7、8節常共用一個「通識」樣板標籤（拆成「通」「識」兩格），這兩格並不是真的有課，
-  // 只是全校老師共用的格式殘留（全校 50 位老師都是同一個模式）；就算老師當天整天排休，這兩格還是會顯示
-  // 這個標籤。這裡一律視同空堂處理，才不會誤顯示成「這位老師週六在教通識」。
+  // 只是全校老師共用的格式殘留；一律視同空堂處理。
   function isTemplateArtifactCell(cell){
     return !!cell && (cell.class==='通' || cell.class==='識');
   }
 
-  function cellHtmlForTeacherView(cell, teacherName, weekType, day, period){
+  function teacherCell(cell, teacherName, weekType, day, period){
     if(!cell || !cell.class || isTemplateArtifactCell(cell)){
-      if(teacherName && isBlocked(teacherName, weekType, day, period)){
-        return '<td class="cell-slot cell-blocked">排休</td>';
-      }
-      return '<td class="cell-slot cell-empty"></td>';
+      if(teacherName && isBlocked(teacherName, weekType, day, period)) return {cls:'cell-blocked', html:'排休'};
+      return {cls:'cell-empty', html:''};
     }
     var cls = cell.class, subj = cell.subject||'';
     if(!subj){
-      // 小表查無科目的格子：大多是行政／會議／年段會議等標籤（而且原始 Excel 常把一個標籤拆成
-      // 一節一個字，例如「領域時間」拆成 4 節各顯示一個字），不是真正的班級課程。這裡刻意不套用
-      // 跟真正班級一樣的卡片外框，純文字淡化顯示，避免被誤會成一堂真正排定的課。
-      return '<td class="cell-slot cell-meta">'+esc(cls)+'</td>';
+      // 小表查無科目的格子：大多是行政／會議／年段會議等標籤（原始 Excel 常把一個標籤拆成一節一個字），
+      // 不是真正的班級課程，純文字淡化顯示。
+      return {cls:'cell-meta', html:esc(cls)};
     }
     var linkable = isRealClass(cls, subj) && CLASSES.some(function(c){ return c.name===cls; });
     var clsHtml = linkable
       ? '<button type="button" class="cell-link" data-action="goto-class" data-name="'+esc(cls)+'">'+esc(cls)+'</button>'
       : '<span class="cell-main">'+esc(cls)+'</span>';
-    return '<td class="cell-slot"><div class="cell-card"><div class="cell-main">'+clsHtml+'</div><div class="cell-sub">'+esc(subj)+'</div></div></td>';
+    return {cls:'', html:'<div class="cell-card"><div class="cell-main">'+clsHtml+'</div><div class="cell-sub">'+esc(subj)+'</div></div>'};
   }
 
-  function renderWeekTable(weekType, days, rowRenderer){
-    var head = '<tr><th class="period-col">節次</th>'+days.map(function(d){ return '<th>週'+esc(d)+'</th>'; }).join('')+'</tr>';
-    var rows = PERIODS.map(function(p){
-      var tds = days.map(function(d){ return rowRenderer(d, p.key); }).join('');
-      var timeHtml = p.time ? '<div class="period-time">'+esc(p.time)+'</div>' : '';
-      return '<tr><td class="period-col">'+esc(p.label)+timeHtml+'</td>'+tds+'</tr>';
+  // ── 課表呈現 ──────────────────────────────────────────────
+  function renderWeekTabs(){
+    var types = ['非淨空週','淨空週'];
+    var tabs = types.map(function(wt){
+      var isThis = TODAY.scheduleType===wt;
+      return '<button type="button" class="tab-btn" data-action="set-week" data-val="'+wt+'" aria-pressed="'+(uiState.weekType===wt?'true':'false')+'">'+
+        esc(wt)+(isThis?'<span class="tab-tag">本週</span>':'')+'</button>';
     }).join('');
-    return '<div class="week-section">'+
-      '<div class="week-title">'+esc(weekType)+(weekType==='淨空週' ? ' <span class="badge badge-neutral" style="font-weight:600;">週五提早放學，週六日無課</span>' : '')+'</div>'+
-      '<p class="hint-swipe">手機可左右滑動查看整週課表</p>'+
-      '<div class="scroll-x"><table class="sched"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
+    return '<div class="tab-row" role="tablist">'+tabs+'</div>';
+  }
+
+  function renderTodayLine(){
+    if(!TODAY.week) return '';
+    var w = TODAY.week, s = parseYmd(w.start), e = new Date(s.getTime()+6*86400000);
+    var txt = '今天 '+mmdd(TODAY.date)+'（週'+TODAY.dayZh+'）・第 '+w.no+' 週（'+mmdd(s)+'–'+mmdd(e)+'）'+w.kind;
+    var extra = '';
+    if(w.note) extra += '<span class="today-note">'+esc(w.note)+'</span>';
+    if(TODAY.noSchool) extra += '<span class="today-note">今天學生不在校</span>';
+    else if(TODAY.periodKey && isTodayCol(TODAY.scheduleType, TODAY.dayZh)){
+      var p = PERIODS.filter(function(x){ return x.key===TODAY.periodKey; })[0];
+      extra += '<span class="now-pill">現在第 '+p.key+' 節上課中</span>';
+    }
+    return '<div class="today-line">'+esc(txt)+extra+'</div>';
+  }
+
+  function renderWeekTable(weekType, cellFn){
+    var days = weekDaysFor(weekType);
+    var head = '<tr><th class="period-col">節次</th>'+days.map(function(d){
+      var today = isTodayCol(weekType, d);
+      return '<th class="'+(today?'col-today':'')+'">週'+esc(d)+(today?'<span class="th-today">今天</span>':'')+'</th>';
+    }).join('')+'</tr>';
+    var rows = PERIODS.map(function(p){
+      var tds = days.map(function(d){
+        var c = cellFn(d, p.key);
+        var k = 'cell-slot '+c.cls+(isTodayCol(weekType,d)?' col-today':'')+(isNowCell(weekType,d,p.key)?' cell-now':'');
+        return '<td class="'+k+'">'+c.html+'</td>';
+      }).join('');
+      return '<tr><td class="period-col">'+esc(p.label)+'<div class="period-time">'+esc(p.time)+'</div></td>'+tds+'</tr>';
+    }).join('');
+    return '<div class="scroll-x"><table class="sched"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  // 手機版：一次看一天，直式列出各節
+  function renderDayList(weekType, day, cellFn){
+    var items = PERIODS.map(function(p){
+      var c = cellFn(day, p.key);
+      var now = isNowCell(weekType, day, p.key);
+      return '<div class="day-row'+(now?' is-now':'')+'">'+
+        '<div class="day-period"><b>'+esc(p.label)+'</b><span>'+esc(p.time)+'</span>'+(now?'<em>上課中</em>':'')+'</div>'+
+        '<div class="day-cell '+c.cls+'">'+(c.html || '<span class="day-free">—</span>')+'</div>'+
+      '</div>';
+    }).join('');
+    return '<div class="day-list">'+items+'</div>';
+  }
+
+  function renderDayChips(weekType){
+    var days = weekDaysFor(weekType);
+    var chips = days.map(function(d){
+      var today = isTodayCol(weekType, d);
+      return '<button type="button" class="day-btn'+(today?' is-today':'')+'" data-action="set-day" data-val="'+d+'" aria-pressed="'+(uiState.day===d?'true':'false')+'">'+d+'</button>';
+    }).join('');
+    chips += '<button type="button" class="day-btn day-btn-all" data-action="set-day" data-val="ALL" aria-pressed="'+(uiState.day==='ALL'?'true':'false')+'">整週</button>';
+    return '<div class="day-chip-row">'+chips+'</div>';
+  }
+
+  function renderSchedule(cellFnFor){
+    var wt = uiState.weekType;
+    var cellFn = cellFnFor(wt);
+    var badge = wt==='淨空週' ? '<span class="badge badge-neutral">週五提早放學，週六日無課</span>' : '';
+    var body;
+    if(isMobile() && uiState.day!=='ALL'){
+      body = renderDayChips(wt) + renderDayList(wt, uiState.day, cellFn);
+    } else {
+      body = (isMobile() ? renderDayChips(wt) + '<p class="hint-swipe">可左右滑動查看整週課表</p>' : '') + renderWeekTable(wt, cellFn);
+    }
+    return '<div class="week-section">'+renderWeekTabs()+(badge?'<div class="week-badge">'+badge+'</div>':'')+body+'</div>';
+  }
+
+  function scheduleHead(title, sub){
+    return '<div class="sched-head">'+
+      '<div><h2 class="sched-title">'+title+'</h2>'+(sub?'<div class="sched-sub">'+sub+'</div>':'')+'</div>'+
+      '<button type="button" class="share-btn" data-action="share">'+(navigator.share&&isMobile()?'分享連結':'複製連結')+'</button>'+
     '</div>';
   }
 
@@ -371,25 +662,18 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
     if(!uiState.className) return '<div class="empty-state">請先選擇一個班級／分組代碼</div>';
     var slots = classSlotsFor(uiState.className);
     var headTeacher = CLASS_HEAD_TEACHER[uiState.className];
-    var metaHtml = headTeacher ? (
-      '<div class="teacher-meta">'+
-        '<div class="stat-row">'+
-          '<span class="stat-pill">班導 <b>'+esc(headTeacher)+'</b></span>'+
-        '</div>'+
-      '</div>'
-    ) : '';
-    var t1 = renderWeekTable('非淨空週', NONJK_DAYS, function(d,p){
-      return cellHtmlForClassView(slots['非淨空週'][d+'-'+p]);
-    });
-    var t2 = renderWeekTable('淨空週', JK_DAYS, function(d,p){
-      return cellHtmlForClassView(slots['淨空週'][d+'-'+p]);
-    });
-    return metaHtml+t1+t2;
+    var sub = headTeacher
+      ? '班導 '+(findTeacher(headTeacher)
+          ? '<button type="button" class="cell-link" data-action="goto-teacher" data-name="'+esc(headTeacher)+'">'+esc(headTeacher)+'</button>'
+          : '<b>'+esc(headTeacher)+'</b>')
+      : '';
+    return '<div class="card sched-card">'+scheduleHead(esc(uiState.className)+' 課表', sub)+
+      renderSchedule(function(wt){ return function(d,p){ return classCell((slots[wt]||{})[d+'-'+p]); }; })+
+    '</div>';
   }
 
   // 兩週（非淨空週＋淨空週）統計：授課節數直接採用原始 Excel「節數統計」欄位（跟調代課工具的鐘點試算同一個數字來源）；
-  // 授課班級數＝不重複的真實班級代碼數；第三個數字因為目前資料沒有「協同教學」標記可以判斷，改成比較誠實的
-  // 「非授課事務」（會議／行政／社團等非空堂、但也不是正課或班會／彈性時間的格子）計數，避免誤植成看不出來的「協同」。
+  // 授課班級數＝不重複的真實班級代碼數；「會議／行政」＝非空堂、但也不是正課或班會／彈性時間的格子。
   function teacherStats(t){
     var realClasses = {};
     var otherCount = 0;
@@ -419,39 +703,33 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
     var t = findTeacher(uiState.teacherName);
     if(!t) return '<div class="empty-state">查無此老師</div>';
     var st = teacherStats(t);
-    var meta = '<div class="teacher-meta">'+
-        '<span class="badge '+groupBadgeClass(t.group)+'">'+esc(t.subject)+'</span>　'+esc(t.role||'')+
-      '</div>'+
+    var sub = '<span class="badge '+groupBadgeClass(t.group)+'">'+esc(t.subject)+'</span>'+(t.role?'　'+esc(t.role):'')+
       '<div class="stat-row">'+
         '<span class="stat-pill">兩週授課節數 <b>'+st.totalPeriods+'</b></span>'+
         '<span class="stat-pill">授課班級 <b>'+st.classCount+'</b> 班</span>'+
         '<span class="stat-pill">會議／行政 <b>'+st.otherCount+'</b> 節</span>'+
       '</div>';
-    var t1 = renderWeekTable('非淨空週', NONJK_DAYS, function(d,p){
-      return cellHtmlForTeacherView(t.grid['非淨空週'][d+'-'+p], t.name, '非淨空週', d, p);
-    });
-    var t2 = renderWeekTable('淨空週', JK_DAYS, function(d,p){
-      return cellHtmlForTeacherView(t.grid['淨空週'][d+'-'+p], t.name, '淨空週', d, p);
-    });
-    return meta+t1+t2;
+    return '<div class="card sched-card">'+scheduleHead(esc(t.name)+' 老師課表', sub)+
+      renderSchedule(function(wt){ return function(d,p){ return teacherCell((t.grid[wt]||{})[d+'-'+p], t.name, wt, d, p); }; })+
+    '</div>';
   }
 
   function render(){
     var app = document.getElementById('app');
-    var pickerHtml = uiState.mode==='class' ? renderClassPicker() : renderTeacherPicker();
     var scheduleHtml = uiState.mode==='class' ? renderClassSchedule() : renderTeacherSchedule();
     app.innerHTML =
       '<header class="page-head">'+
         '<div class="eyebrow">普台高級中學　115 學年度第一學期</div>'+
         '<h1>課表查詢系統</h1>'+
         '<p>資料版本：'+esc(META.scheduleVersion||'')+'（'+esc(META.updatedAt||'')+' 更新）　'+esc(META.implementDateRange||'')+'</p>'+
+        renderTodayLine()+
         '<div class="nav-link-row">'+
           '<a class="nav-link-btn" href="'+PATROL_LOG_URL+'" target="_blank" rel="noopener">巡堂紀錄 →</a>'+
         '</div>'+
       '</header>'+
-      '<div class="card stack">'+
+      '<div class="card stack picker-card">'+
         renderModeSwitch()+
-        pickerHtml+
+        renderPicker()+
       '</div>'+
       scheduleHtml+
       '<div class="footnote">'+
@@ -463,36 +741,79 @@ table.sched td.cell-meta{color:var(--text-2);font-size:12px;}
         '<p>本系統僅供課表查詢，不提供課表異動或調代課功能。如發現課表資料有誤，請與教務處聯繫確認。</p>'+
       '</div>';
     bindEvents();
+    syncHash();
   }
 
-  function bindEvents(){
-    document.querySelectorAll('[data-action]').forEach(function(el){
+  function updateResultsOnly(){
+    var r = renderResults();
+    var list = document.getElementById('pick-list');
+    list.innerHTML = r.html;
+    list.classList.remove('is-collapsed');
+    var ob = document.querySelector('[data-action="open-picker"]'); if(ob) ob.remove();
+    var isClass = uiState.mode==='class';
+    document.getElementById('pick-count').textContent = (isClass?'班級／分組代碼':'老師')+'（共 '+r.count+' '+(isClass?'個':'位')+'）';
+    bindEvents(list);
+  }
+
+  function selectAndShow(){
+    uiState.query = '';
+    uiState.pickerOpen = false;
+    render();
+    var card = document.querySelector('.sched-card');
+    if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function bindEvents(root){
+    (root||document).querySelectorAll('[data-action]').forEach(function(el){
       el.onclick = function(){
         var action = el.getAttribute('data-action');
+        var val = el.getAttribute('data-val');
         if(action==='set-mode'){
-          uiState.mode = el.getAttribute('data-mode');
+          if(uiState.mode!==el.getAttribute('data-mode')){ uiState.mode = el.getAttribute('data-mode'); uiState.query=''; uiState.pickerOpen=false; }
           render();
         } else if(action==='class-group-filter'){
-          uiState.classGroupFilter = el.getAttribute('data-val')||'';
-          render();
+          uiState.classGroupFilter = val||''; uiState.pickerOpen = true; render();
         } else if(action==='teacher-category-filter'){
-          uiState.teacherCategoryFilter = el.getAttribute('data-val')||'';
-          render();
+          uiState.teacherCategoryFilter = val||''; uiState.pickerOpen = true; render();
+        } else if(action==='open-picker'){
+          uiState.pickerOpen = true; render();
+        } else if(action==='pick-class'){
+          uiState.className = el.getAttribute('data-name'); selectAndShow();
+        } else if(action==='pick-teacher'){
+          uiState.teacherName = el.getAttribute('data-name'); selectAndShow();
         } else if(action==='goto-teacher'){
-          uiState.mode='teacher'; uiState.teacherName = el.getAttribute('data-name');
-          render(); window.scrollTo({top:0, behavior:'smooth'});
+          uiState.mode='teacher'; uiState.teacherName = el.getAttribute('data-name'); selectAndShow();
         } else if(action==='goto-class'){
-          uiState.mode='class'; uiState.className = el.getAttribute('data-name');
-          render(); window.scrollTo({top:0, behavior:'smooth'});
+          uiState.mode='class'; uiState.className = el.getAttribute('data-name'); selectAndShow();
+        } else if(action==='set-week'){
+          uiState.weekType = val;
+          if(uiState.day!=='ALL' && weekDaysFor(val).indexOf(uiState.day)===-1) uiState.day = defaultDay(val);
+          render();
+        } else if(action==='set-day'){
+          uiState.day = val; render();
+        } else if(action==='share'){
+          shareLink(el);
         }
       };
     });
-    var classSel = document.getElementById('class-select');
-    if(classSel) classSel.onchange = function(){ uiState.className = classSel.value || null; render(); };
-    var teacherSel = document.getElementById('teacher-select');
-    if(teacherSel) teacherSel.onchange = function(){ uiState.teacherName = teacherSel.value || null; render(); };
+    if(root) return;
+    var q = document.getElementById('q');
+    if(q){
+      q.oninput = function(){ uiState.query = q.value; updateResultsOnly(); };
+      q.onkeydown = function(ev){
+        if(ev.key!=='Enter') return;
+        var first = document.querySelector('#pick-list .pick-btn');
+        if(first) first.click();
+      };
+    }
   }
 
+  readHash();
+  window.addEventListener('hashchange', function(){ if(readHash()) render(); });
+  if(MOBILE_MQ){
+    var onMq = function(){ render(); };
+    if(MOBILE_MQ.addEventListener) MOBILE_MQ.addEventListener('change', onMq); else if(MOBILE_MQ.addListener) MOBILE_MQ.addListener(onMq);
+  }
   render();
 })();
 </script>
